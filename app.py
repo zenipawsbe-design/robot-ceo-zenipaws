@@ -33,7 +33,7 @@ class AgentHunter:
         self.api_key = api_key
         if api_key:
             genai.configure(api_key=api_key)
-            self.model = genai.GenerativeModel('gemini-2.0-flash')
+            self.model = genai.GenerativeModel('gemini-1.5-flash')
 
     def hunt_products(self, niche="Animaux de compagnie"):
         if not self.api_key: return "⚠️ Clé Gemini manquante."
@@ -65,7 +65,7 @@ class AgentMarketing:
         self.api_key = api_key
         if api_key:
             genai.configure(api_key=api_key)
-            self.model = genai.GenerativeModel('gemini-2.0-flash')
+            self.model = genai.GenerativeModel('gemini-1.5-flash')
 
     def generate_strategy(self, product_title):
         if not self.api_key: return "⚠️ Clé Gemini manquante."
@@ -134,3 +134,4 @@ with tab3:
             if st.button("Envoyer ce rapport sur Telegram"):
                 tg.send_message(f"🕵️ **Rapport Sourcing**\n\n{rapport}")
                 st.toast("Envoyé !")
+
